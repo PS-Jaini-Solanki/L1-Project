@@ -1,0 +1,33 @@
+# Environment
+.env
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Vector DB
+vector_store/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Python documentation
+data/python-3.14-docs-text/
+
+# Build files
+build/
+dist/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
