@@ -14,6 +14,8 @@ class Config:
     top_k: int = 5
     chunk_size: int = 1000
     chunk_overlap: int = 200
+    serpapi_key: str = ""
+    min_score: float = 0.2
 
 
 def setup_logging() -> None:
@@ -35,6 +37,11 @@ def load_env() -> Config:
     docs_path = os.getenv("docs_path", "").strip()
     model_name = os.getenv("model_name", "llama-3.3-70b-versatile").strip()
     vector_store_path = os.getenv("target_vector_store", "vector_store/faiss_store").strip()
+    serpapi_key = os.getenv("serpapi_key", "").strip()
+    try:
+        min_score = float(os.getenv("min_score", "0.2"))
+    except ValueError:
+        min_score = 0.2
 
     if not groq_api_key:
         raise ValueError("Missing groq_api_key in .env")
@@ -54,4 +61,6 @@ def load_env() -> Config:
         docs_path=docs_dir,
         model_name=model_name,
         vector_store_path=store_dir,
+        serpapi_key=serpapi_key,
+        min_score=min_score,
     )
