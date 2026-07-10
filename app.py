@@ -79,10 +79,15 @@ CUSTOM_CSS = """
 
     .stChatMessage { margin-bottom: 0.5rem !important; }
     .stChatMessage [data-testid="chatMessageContent"] {
-        background: #1e293b !important;
-        border: 1px solid #334155 !important;
-        border-radius: 12px !important;
+        background: linear-gradient(180deg, #111827 0%, #1f2937 100%) !important;
+        border: 1px solid #475569 !important;
+        border-radius: 14px !important;
         padding: 1rem 1.25rem !important;
+        color: #f8fafc !important;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.45) !important;
+    }
+    .stChatMessage [data-testid="chatMessageContent"] code,
+    .stChatMessage [data-testid="chatMessageContent"] pre {
         color: #e2e8f0 !important;
     }
     .stChatMessage [data-testid="chatAvatarIcon"] {
@@ -215,7 +220,7 @@ def main():
         st.markdown(
             """<div style="text-align:center;padding:1rem 0">
                 <div style="font-size:3rem">🐍</div>
-                <div style="font-size:1.3rem;font-weight:700;color:#f1f5f9">PyDoc AI</div>
+                <div style="font-size:1.3rem;font-weight:700;color:#64748b">PyDoc AI</div>
                 <div style="font-size:0.8rem;color:#64748b">Python Documentation Assistant</div>
             </div>""",
             unsafe_allow_html=True,
