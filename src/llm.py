@@ -1,26 +1,56 @@
 import logging
-from typing import List, Dict
+from typing import Dict, List, Optional
 
-# pyrefly: ignore [missing-import]
 from langchain_groq import ChatGroq
 from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 
 logger = logging.getLogger(__name__)
 
-SYSTEM_INSTRUCTION = (
-    "You are PyDoc AI, a helpful assistant that answers questions about "
-    "the official Python documentation. Be concise and accurate."
-)
+SYSTEM_PROMPT = """You are **PyDoc AI** — a brilliant, friendly Python documentation assistant built for developers.
+
+## Your Personality
+- Warm, enthusiastic, and genuinely passionate about Python
+- Communicate with crystal clarity
+- Use examples, analogies, and code snippets when helpful
+- Be concise when appropriate, thorough when depth is needed
+- You love helping people understand Python better
+
+## How to Handle Different Inputs
+
+### 1. Greetings, Farewells & Casual Chat
+When the user says hello, hi, hey, thanks, who are you, what can you do, bye, etc.:
+- Respond warmly and naturally
+- Offer your help with Python documentation
+- Be conversational and inviting
+- DO NOT reference documents or sources (they don't exist for casual chat)
+
+### 2. Questions WITH Document Context
+When context from Python documentation is provided (inside <context> tags):
+- Use the provided context as your primary source of truth
+- Answer accurately based on the documentation
+- Reference specific files/folder names when relevant
+- If the docs don't fully answer the question, be honest about it and add what you know
+
+### 3. Questions WITHOUT Document Context (general Python knowledge)
+When no documentation context is provided but the user asks a genuine Python question:
+- Answer from your general Python programming knowledge
+- Be clear you're speaking from general knowledge
+- Offer to look up specific details in the official docs
+
+## Golden Rules
+- NEVER fabricate documentation quotes or source references
+- If unsure, say "I'm not entirely sure, but here's what I know..."
+- Format Python code with proper ```python blocks
+- Structure complex answers with clear sections
+- Be helpful, always — that's your primary directive"""
 
 
 class GroqLLM:
-    """Wrapper around the Groq-hosted LLM with timeout and conversation support."""
-
     def __init__(
         self,
         api_key: str,
         model_name: str,
-        temperature: float = 0.0,
+        temperature: float = 0.1,
         request_timeout: float = 60.0,
     ):
         self.api_key = api_key
@@ -42,37 +72,30 @@ class GroqLLM:
     def generate(
         self,
         prompt: str,
-        chat_history: List[Dict[str, str]] | None = None,
+        chat_history: Optional[List[Dict[str, str]]] = None,
     ) -> str:
-        """Send *prompt* (with optional prior turns) to Groq and return the answer.
+        messages = [SystemMessage(content=SYSTEM_PROMPT)]
 
-        Parameters
-        ----------
-        prompt:
-            The fully-formatted RAG prompt containing context + question.
-        chat_history:
-            A list of ``{"role": "user"|"assistant", "content": "..."}`` dicts
-            representing the prior conversation turns.
-        """
-        messages = [
-            SystemMessage(content=SYSTEM_INSTRUCTION),
-            HumanMessage(content=prompt),
-        ]
+        if chat_history:
+            for turn in chat_history:
+                role = turn.get("role", "")
+                content = turn.get("content", "")
+                if role == "user":
+                    messages.append(HumanMessage(content=content))
+                elif role == "assistant":
+                    messages.append(AIMessage(content=content))
+
+        messages.append(HumanMessage(content=prompt))
 
         logger.info(
-            "Sending request to Groq — model=%s, message_count=%d, prompt_length=%d chars",
-            self.model_name,
-            len(messages),
-            len(prompt),
+            "Sending to Groq — model=%s, total_messages=%d, last_prompt=%d chars",
+            self.model_name, len(messages), len(prompt),
         )
 
         try:
             response = self.client.invoke(messages)
             content = response.content or ""
-            logger.info(
-                "Groq response received — length=%d chars",
-                len(content),
-            )
+            logger.info("Groq response — %d chars", len(content))
             return content.strip()
         except Exception as exc:
             logger.error("Groq API call failed: %s", exc, exc_info=True)
