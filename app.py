@@ -16,7 +16,7 @@ CUSTOM_CSS = """
     * { font-family: 'Inter', -apple-system, sans-serif; }
 
     .stApp {
-        background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+        background: linear-gradient(160deg, #dbeafe 0%, #bfdbfe 100%);
     }
 
     .main-header {
@@ -26,30 +26,30 @@ CUSTOM_CSS = """
     .main-header h1 {
         font-size: 2.8rem;
         font-weight: 700;
-        background: linear-gradient(135deg, #facc15, #eab308);
+        background: linear-gradient(135deg, #2563eb, #60a5fa);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         margin: 0;
         letter-spacing: -1px;
     }
     .main-header .subtitle {
-        color: #94a3b8;
+        color: #1e3a8a;
         font-size: 1rem;
         margin-top: 0.25rem;
     }
 
     .welcome-card {
-        background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
-        border: 1px solid #475569;
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        border: 1px solid #93c5fd;
         border-radius: 16px;
         padding: 2rem;
         text-align: center;
         margin: 1rem 0;
-        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        box-shadow: 0 8px 32px rgba(59, 130, 246, 0.15);
     }
     .welcome-card .logo { font-size: 4rem; margin-bottom: 0.5rem; }
-    .welcome-card h2 { color: #f1f5f9; margin: 0.5rem 0; font-weight: 600; }
-    .welcome-card p { color: #94a3b8; margin: 0.5rem 0 1rem; font-size: 1rem; }
+    .welcome-card h2 { color: #1e3a8a; margin: 0.5rem 0; font-weight: 600; }
+    .welcome-card p { color: #1e40af; margin: 0.5rem 0 1rem; font-size: 1rem; }
     .confidence-badge {
         display: inline-block;
         padding: 0.15rem 0.6rem;
@@ -58,37 +58,53 @@ CUSTOM_CSS = """
         font-weight: 600;
         margin-left: 0.5rem;
     }
-    .confidence-high { background: #166534; color: #86efac; }
-    .confidence-medium { background: #854d0e; color: #fde047; }
-    .confidence-low { background: #7f1d1d; color: #fca5a5; }
-    .confidence-none { background: #374151; color: #9ca3af; }
+    .confidence-high { background: #16a34a; color: #dcfce7; }
+    .confidence-medium { background: #f59e0b; color: #fef3c7; }
+    .confidence-low { background: #dc2626; color: #fee2e2; }
+    .confidence-none { background: #64748b; color: #e2e8f0; }
 
     .source-card {
-        background: #1e293b;
-        border: 1px solid #334155;
+        background: #dbeafe;
+        border: 1px solid #93c5fd;
         border-radius: 10px;
         padding: 0.75rem 1rem;
         margin: 0.4rem 0;
-        border-left: 3px solid #3b82f6;
+        border-left: 3px solid #2563eb;
         transition: border-color 0.2s;
     }
-    .source-card:hover { border-left-color: #60a5fa; }
-    .source-card .src-name { color: #e2e8f0; font-weight: 500; font-size: 0.9rem; }
-    .source-card .src-meta { color: #64748b; font-size: 0.8rem; }
-    .source-card .src-score { color: #94a3b8; font-size: 0.75rem; }
+    .source-card:hover { border-left-color: #3b82f6; }
+    .source-card .src-name { color: #1d4ed8; font-weight: 500; font-size: 0.9rem; }
+    .source-card .src-meta { color: #1e40af; font-size: 0.8rem; }
+    .source-card .src-score { color: #2563eb; font-size: 0.75rem; }
 
     .stChatMessage { margin-bottom: 0.5rem !important; }
-    .stChatMessage [data-testid="chatMessageContent"] {
-        background: linear-gradient(180deg, #111827 0%, #1f2937 100%) !important;
-        border: 1px solid #475569 !important;
+
+    .stChatMessage:has([data-testid="chatAvatarIcon-user"]) [data-testid="chatMessageContent"] {
+        background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%) !important;
+        border: 1px solid #93c5fd !important;
         border-radius: 14px !important;
         padding: 1rem 1.25rem !important;
-        color: #f8fafc !important;
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.45) !important;
+        color: #1e3a8a !important;
+        box-shadow: 0 4px 16px rgba(59, 130, 246, 0.15) !important;
     }
-    .stChatMessage [data-testid="chatMessageContent"] code,
-    .stChatMessage [data-testid="chatMessageContent"] pre {
+
+    .stChatMessage:has([data-testid="chatAvatarIcon-assistant"]) [data-testid="chatMessageContent"] {
+        background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%) !important;
+        border: 1px solid #c7d2fe !important;
+        border-left: 3px solid #2563eb !important;
+        border-radius: 14px !important;
+        padding: 1rem 1.25rem !important;
+        color: #1e3a8a !important;
+        box-shadow: 0 4px 16px rgba(59, 130, 246, 0.1) !important;
+    }
+
+    .stChatMessage:has([data-testid="chatAvatarIcon-user"]) [data-testid="chatMessageContent"] code,
+    .stChatMessage:has([data-testid="chatAvatarIcon-user"]) [data-testid="chatMessageContent"] pre {
         color: #e2e8f0 !important;
+    }
+    .stChatMessage:has([data-testid="chatAvatarIcon-assistant"]) [data-testid="chatMessageContent"] code,
+    .stChatMessage:has([data-testid="chatAvatarIcon-assistant"]) [data-testid="chatMessageContent"] pre {
+        color: #1e293b !important;
     }
     .stChatMessage [data-testid="chatAvatarIcon"] {
         font-size: 1.5rem !important;
